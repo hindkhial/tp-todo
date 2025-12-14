@@ -1,0 +1,20 @@
+using System;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Filters;
+
+namespace Todo.Filters;
+
+public class AuthFilter : ActionFilterAttribute
+{
+
+        public override void OnActionExecuting(ActionExecutingContext context)
+        {
+            base.OnActionExecuting(context);
+            if (context.HttpContext.Session.GetString("Login") == null)
+            {
+                context.Result = new RedirectToActionResult("Login", "User", null);
+            }
+
+        }
+
+}
